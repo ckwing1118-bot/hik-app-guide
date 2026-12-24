@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>海康互联 App 操作指引｜人脸采集·房屋·住户·访客</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ background:#eef1f6;color:#161a22;line-height:1.72;-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(150deg,#0b5cff,#1a8cff 55%,#00b5ff);color:#fff;
+ padding:calc(32px + env(safe-area-inset-top)) 20px 44px}
+.hero .tag{display:inline-block;font-size:12px;padding:3px 10px;border:1px solid rgba(255,255,255,.55);
+ border-radius:99px;margin-bottom:12px}
+.hero h1{font-size:22px;font-weight:700}
+.hero p{font-size:13px;opacity:.92;margin-top:8px}
+.wrap{margin:-28px 12px 0;padding:0 12px 40px}
+.card{background:#fff;border-radius:14px;padding:18px 16px;margin-bottom:13px;box-shadow:0 2px 14px rgba(20,40,80,.07)}
+.sec-h{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700}
+.sec-h .num{width:26px;height:26px;border-radius:8px;background:#0b5cff;color:#fff;font-size:14px;
+ display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sub{font-size:13px;color:#7c8695;margin:6px 0 12px}
+.shot{margin:14px 0 4px;border-radius:10px;overflow:hidden;background:#f7f8fa;border:1px solid #e8ebf0}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:12.5px;color:#727b8a;padding:8px 2px 2px}
+.note{background:#fff8e6;border-left:3px solid #ffb020;border-radius:0 8px 8px 0;padding:11px 13px;font-size:13.5px;
+ color:#6b5320;margin-top:10px}
+.note b{color:#8a5a00}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.path span{white-space:nowrap;background:#eef3fb;color:#3d4757;border-radius:6px;padding:1px 7px;font-size:12.5px}
+.path i{font-style:normal;color:#9aa3b0;font-size:12px}
+.foot{text-align:center;font-size:12px;color:#6b7482;padding:8px 0 calc(28px + env(safe-area-inset-bottom))}
+a.toplink{display:block;text-align:center;font-size:13px;color:#0b5cff;text-decoration:none;margin-top:14px}
+.vdo{display:block;width:100%;max-width:340px;margin:16px auto 0;border-radius:12px;background:#0b1020}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.on{display:block}
+.lb img{display:block;width:auto;max-width:none;margin:0 auto;padding:12px}
+.lb .x{position:fixed;top:10px;right:12px;color:#fff;font-size:30px;line-height:1;padding:8px;z-index:100}
+</style></head><body>
+<div class="hero"><span class="tag">海康互联 · 业主 / 住户操作手册</span><h1>海康互联 App 操作指引</h1><p>人脸信息采集 · 我的房屋 · 添加住户 · 访客邀约 · 远程开门</p></div>
+<div class="wrap">
+<div class="card"><div class="sec-h"><span class="num">览</span>全部流程</div>
+<div class="sub">共 11 页、35 个步骤，按页面顺序阅读</div>
+<div class="path" style="margin-bottom:7px"><span>第1页</span><i>·</i><span>住户人脸系统信息采集流程</span></div>
+<div class="path" style="margin-bottom:7px"><span>第2页</span><i>·</i><span>加入小区登记表 · 填写信息</span></div>
+<div class="path" style="margin-bottom:7px"><span>第3页</span><i>·</i><span>加入小区登记表 · 人脸照片授权</span></div>
+<div class="path" style="margin-bottom:7px"><span>第4页</span><i>·</i><span>加入小区登记表 · 选择房屋</span></div>
+<div class="path" style="margin-bottom:7px"><span>第5页</span><i>·</i><span>加入小区登记表 · 选择住户身份</span></div>
+<div class="path" style="margin-bottom:7px"><span>第6页</span><i>·</i><span>我的房屋功能打开方法</span></div>
+<div class="path" style="margin-bottom:7px"><span>第7页</span><i>·</i><span>我的房屋 · 添加住户入口</span></div>
+<div class="path" style="margin-bottom:7px"><span>第8页</span><i>·</i><span>添加住户 · 表单填写</span></div>
+<div class="path" style="margin-bottom:7px"><span>第9页</span><i>·</i><span>业主邀约访客</span></div>
+<div class="path" style="margin-bottom:7px"><span>第10页</span><i>·</i><span>访客自助预约</span></div>
+<div class="path" style="margin-bottom:7px"><span>第11页</span><i>·</i><span>远程开门与可视对讲</span></div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">1</span>住户人脸系统信息采集流程</div>
+<div class="sub">扫码 → 住户邀请 → 人脸采集</div>
+<div class="note"><b>① 打开微信扫一扫，扫住户邀请二维码</b><br>微信「扫一扫」扫描小区二维码；扫描后进入住户邀请页</div>
+<div class="note"><b>② 三步完成加入：扫码 → 填写信息 → 加入小区</b><br>扫码后填写个人信息；再点「加入小区」完成登记</div>
+<div class="note"><b>③ 页面右侧的操作说明</b><br>原文：打开微信扫一扫，扫住户邀请二维码</div>
+<div class="shot"><img loading="lazy" src="p/01.jpg" alt="住户人脸系统信息采集流程"></div>
+<div class="cap">原图第 1 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">2</span>加入小区登记表 · 填写信息</div>
+<div class="sub">姓名 / 电话 / 验证码 / 协议</div>
+<div class="note"><b>① 填写姓名</b><br>姓名填本人真实姓名</div>
+<div class="note"><b>② 填写手机号</b><br>填本人常用手机号；后续接收验证码与开门通知都用它</div>
+<div class="note"><b>③ 发送并填写验证码</b><br>点「发送验证码」；把短信验证码填入输入框</div>
+<div class="note"><b>④ 阅读并同意协议</b><br>勾选《海康通行证服务协议》；《海康通行证隐私政策》《海康互联隐私政策》等</div>
+<div class="shot"><img loading="lazy" src="p/02.jpg" alt="加入小区登记表 · 填写信息"></div>
+<div class="cap">原图第 2 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">3</span>加入小区登记表 · 人脸照片授权</div>
+<div class="sub">上传人脸 → 采集方式 → 同意并继续</div>
+<div class="note"><b>① 点击人脸照片上传位</b><br>人脸照片用于门禁通行与打卡；需开启 APP 相机与存储权限，照片 ≤5M</div>
+<div class="note"><b>② 选择采集方式</b><br>手机拍照录入；或 相册录入</div>
+<div class="note"><b>③ 点击「同意并继续」</b><br>人脸照片属个人敏感信息；须单独授权后才可上传</div>
+<div class="shot"><img loading="lazy" src="p/03.jpg" alt="加入小区登记表 · 人脸照片授权"></div>
+<div class="cap">原图第 3 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">4</span>加入小区登记表 · 选择房屋</div>
+<div class="sub">居住房屋 → 选择位置 → 确定</div>
+<div class="note"><b>① 点击「居住房屋（选择）」</b><br>在房屋信息中选择自己居住的房间</div>
+<div class="note"><b>② 选择房屋位置</b><br>按楼宇 / 单元选目标房屋；如「新睿广场 1 幢」</div>
+<div class="note"><b>③ 点「确定」</b><br>回到登记表，房屋信息自动带入</div>
+<div class="shot"><img loading="lazy" src="p/04.jpg" alt="加入小区登记表 · 选择房屋"></div>
+<div class="cap">原图第 4 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">5</span>加入小区登记表 · 选择住户身份</div>
+<div class="sub">业主 / 家属 / 租户 → 去登记</div>
+<div class="note"><b>① 点击「所属身份」</b><br>选择住户与房屋的关系</div>
+<div class="note"><b>② 选身份：业主 / 家属 / 租户</b><br>按实际情况选择；选错可在房屋详情里修改</div>
+<div class="note"><b>③ 点「去登记」</b><br>提交住户登记申请</div>
+<div class="shot"><img loading="lazy" src="p/05.jpg" alt="加入小区登记表 · 选择住户身份"></div>
+<div class="cap">原图第 5 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">6</span>我的房屋功能打开方法</div>
+<div class="sub">首页九宫格 → 我的应用 → 我的房屋</div>
+<div class="note"><b>① 首页右上角九宫格入口</b><br>点击应用中心图标；进入「我的应用」</div>
+<div class="note"><b>② 小区服务 → 我的房屋</b><br>在「小区服务」分组找到「我的房屋」；可开门、控梯、管理住户</div>
+<div class="shot"><img loading="lazy" src="p/06.jpg" alt="我的房屋功能打开方法"></div>
+<div class="cap">原图第 6 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">7</span>我的房屋 · 添加住户入口</div>
+<div class="sub">房屋 → 住户信息 → 添加住户</div>
+<div class="note"><b>① 从首页进入房屋相关入口</b><br>常用功能区的访客 / 通行记录等</div>
+<div class="note"><b>② 我的房屋列表选房屋</b><br>如 新睿广场 / 1 幢 / 1 单元 / 101</div>
+<div class="note"><b>③ 点「添加住户」</b><br>房屋详情 → 住户信息 → 添加住户；为家人开通门禁权限</div>
+<div class="shot"><img loading="lazy" src="p/07.jpg" alt="我的房屋 · 添加住户入口"></div>
+<div class="cap">原图第 7 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">8</span>添加住户 · 表单填写</div>
+<div class="sub">基础信息 / 人脸 / 房屋 / 证明照片 → 提交</div>
+<div class="note"><b>① 基础信息：开通账号</b><br>「开通账号」= 可登录并使用一键开门、来电接听；必填：家属姓名</div>
+<div class="note"><b>② 开通账号后需填手机号</b><br>家属手机号 + 验证码；验证码需询问家属本人</div>
+<div class="note"><b>③ 人脸信息与房屋信息</b><br>人脸照片选填，≤5M；房屋信息自动带入，需选择住户身份</div>
+<div class="note"><b>④ 证明照片</b><br>最多三张，每张 ≤10M</div>
+<div class="note"><b>⑤ 同意协议后提交申请</b><br>勾选协议 → 点「提交申请」；等待物业审批或直接通过</div>
+<div class="shot"><img loading="lazy" src="p/08.jpg" alt="添加住户 · 表单填写"></div>
+<div class="cap">原图第 8 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">9</span>业主邀约访客</div>
+<div class="sub">首页访客 → 去邀请 → 微信分享链接</div>
+<div class="note"><b>① 首页「访客」入口</b><br>点击常用功能区的「访客」</div>
+<div class="note"><b>② 点「去邀请」</b><br>邀请访客自助填写预约信息</div>
+<div class="note"><b>③ 打开链接并微信分享</b><br>把邀请链接发给访客；访客填完自动到访</div>
+<div class="shot"><img loading="lazy" src="p/09.jpg" alt="业主邀约访客"></div>
+<div class="cap">原图第 9 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">10</span>访客自助预约</div>
+<div class="sub">去填写 → 到访地址 → 有效期与次数</div>
+<div class="note"><b>① 首页访客入口</b><br>进入访客功能</div>
+<div class="note"><b>② 点「去填写」</b><br>填写访客信息，短信邀请访客来访</div>
+<div class="note"><b>③ 访客填写到访信息</b><br>到访地址；通行方式</div>
+<div class="note"><b>④ 有效期与通行次数</b><br>设置有效时间；限制访客通行次数</div>
+<div class="shot"><img loading="lazy" src="p/10.jpg" alt="访客自助预约"></div>
+<div class="cap">原图第 10 页 · 点击图片可放大查看</div>
+</div>
+<div class="card">
+<div class="sec-h"><span class="num">11</span>远程开门与可视对讲</div>
+<div class="sub">一键开门 / 远程控梯 → 来电开门</div>
+<div class="note"><b>① 首页一键开门 / 远程控梯</b><br>设备编号 DS-K1L-C4513901；无权限请联系管理员授权</div>
+<div class="note"><b>② 来电界面：开门或拒绝</b><br>「拒绝」拒绝本次呼叫；「一键开门」远程解锁</div>
+<div class="shot"><img loading="lazy" src="p/11.jpg" alt="远程开门与可视对讲"></div>
+<div class="cap">原图第 11 页 · 点击图片可放大查看</div>
+</div>
+<div class="card"><div class="sec-h"><span class="num">速</span>路径速查</div>
+<div class="path" style="margin-bottom:8px"><span>扫码</span><i>→</i><span>加入小区登记表</span><i>→</i><span>人脸授权</span><i>→</i><span>选房屋</span><i>→</i><span>选身份</span><i>→</i><span>去登记</span></div>
+<div class="path" style="margin-bottom:8px"><span>首页九宫格</span><i>→</i><span>我的应用</span><i>→</i><span>我的房屋</span><i>→</i><span>添加住户</span><i>→</i><span>提交申请</span></div>
+<div class="path"><span>首页访客</span><i>→</i><span>去邀请</span><i>→</i><span>打开链接</span><i>→</i><span>微信分享</span></div>
+<a class="toplink" href="anim.html">▶ 打开动画教程版（自动播放）</a>
+<video class="vdo" controls playsinline preload="none" poster="p/01_s.jpg" src="video/hik-guide.mp4"></video>
+<div class="cap">▶ 竖版动画视频（约 2 分半），微信内可直接播放</div>
+</div>
+<div class="foot">依据海康互联操作指引图整理 · 供业主 / 物业现场参考</div></div>
+<div class="lb" id="lb"><span class="x" id="lbx">×</span><img id="lbi" alt="放大"></div>
+<script>(function(){var lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+function open(s){lbi.src=s;lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');lbi.removeAttribute('src');document.body.style.overflow=''}
+document.querySelectorAll('.shot img').forEach(function(im){im.addEventListener('click',function(){open(im.src)})});
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();</script>
+</body></html>
