@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff">
+<title>海康互联：业主与住户操作指引</title><style>
+:root{
+ --primary:#0066cc; --focus:#0071e3; --link:#2997ff;
+ --ink:#1d1d1f; --ink80:#333333; --ink48:#7a7a7a;
+ --canvas:#ffffff; --parchment:#f5f5f7; --pearl:#fafafc;
+ --tile1:#272729; --tile2:#2a2a2c; --tile3:#252527;
+ --hairline:#e0e0e0; --divider:#f0f0f0; --red:#c8352c;
+ --r-sm:8px; --r-md:11px; --r-lg:18px; --r-pill:9999px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--canvas);color:var(--ink);
+ font-size:17px;line-height:1.47;letter-spacing:-.374px;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.nw{white-space:nowrap}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* 导航 */
+.gnav{background:var(--black);height:44px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right));position:relative;z-index:30}
+.gnav .l{font-size:12px;letter-spacing:-.12px;color:var(--on-dark);display:flex;align-items:center;gap:18px}
+.gnav .mark{font-size:12px;font-weight:600;color:var(--on-dark)}
+.gnav .r{font-size:12px;letter-spacing:-.12px;color:var(--muted_dark);display:flex;gap:16px;align-items:center}
+.snav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);
+ border-bottom:1px solid rgba(0,0,0,.08)}
+.snav .in{height:52px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.snav .cat{font-size:21px;font-weight:600;letter-spacing:.231px}
+.snav .r{display:flex;align-items:center;gap:16px}
+.snav .lk{font-size:14px;letter-spacing:-.224px;color:var(--ink)}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ font-family:inherit;font-size:17px;font-weight:400;letter-spacing:-.374px;line-height:1;
+ padding:11px 22px;border-radius:var(--r-pill);border:1px solid transparent;cursor:pointer;
+ transition:background-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),
+ border-color .16s cubic-bezier(.22,1,.36,1),transform .12s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:var(--primary);color:var(--on_primary)}
+.btn.primary:hover{background:var(--focus)}
+.btn.ghost{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn.ghost:hover{background:rgba(0,102,204,.06)}
+.btn.dark{background:var(--ink);color:var(--on_dark);border-radius:var(--r-sm);font-size:14px;
+ letter-spacing:-.224px;padding:8px 15px}
+.btn.dark:hover{background:#000}
+.btn svg{flex:0 0 auto}
+
+/* 全屏 tile */
+.tile{padding:64px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
+.tile.white{background:var(--canvas)}
+.tile.parch{background:var(--parchment)}
+.tile.dark{background:var(--tile1);color:var(--on_dark)}
+.tile.dark2{background:var(--tile2);color:var(--on_dark)}
+.tile.dark3{background:var(--tile3);color:var(--on_dark)}
+.tile.dark .muted{color:var(--muted_dark)}
+.tile.dark a.link{color:var(--link)}
+.wrap{max-width:980px;margin:0 auto}
+
+/* 主视觉 */
+.hero{text-align:center;padding-top:56px}
+.hero .eyebrow{font-size:14px;letter-spacing:-.224px;color:var(--ink48)}
+.hero h1{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.374px;margin:10px 0 0;text-wrap:balance}
+.hero .lead{font-size:21px;font-weight:400;line-height:1.4;letter-spacing:.196px;color:var(--ink80);margin:16px auto 0;max-width:22em}
+.hero .cta{display:flex;gap:12px;justify-content:center;margin:26px 0 0;flex-wrap:wrap}
+.hero .altlinks{display:flex;gap:10px;justify-content:center;margin:16px 0 0;font-size:14px;letter-spacing:-.224px;color:var(--ink48)}
+.hero .altlinks a{color:var(--primary)}
+.hero .altlinks span{color:var(--ink48)}
+.hero .render{margin:44px auto 0;max-width:340px;background:var(--parchment);border-radius:var(--r-lg);
+ padding:26px;box-shadow:0 3px 30px rgba(0,0,0,.22)}
+.hero .render img{border-radius:var(--r-sm)}
+.hero .rendcap{font-size:12px;color:var(--ink48);margin-top:12px;letter-spacing:-.12px}
+
+/* 目录 utility card */
+.grid{display:grid;gap:20px;margin-top:28px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:24px;
+ display:block;transition:border-color .16s cubic-bezier(.22,1,.36,1),transform .12s cubic-bezier(.22,1,.36,1)}
+.card:hover{border-color:#c8c8cc}
+.card:active{transform:scale(.985)}
+.card .k{font-size:12px;letter-spacing:.02em;color:var(--ink48)}
+.card .t{font-size:17px;font-weight:600;letter-spacing:-.374px;margin:6px 0 0}
+.card .d{font-size:14px;line-height:1.43;letter-spacing:-.224px;color:var(--ink80);margin:6px 0 0}
+.card .go{font-size:14px;color:var(--primary);margin-top:12px;display:inline-block}
+
+/* 页面块 */
+.chap{padding-top:56px}
+.chap .kicker{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.chap .no{font-size:12px;font-weight:600;color:var(--primary);letter-spacing:.04em}
+.chap .path{font-size:14px;color:var(--ink48);letter-spacing:-.224px}
+.chap h2{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.374px;margin:0;text-wrap:balance}
+.chap .intro{font-size:17px;line-height:1.6;color:var(--ink80);margin:14px 0 0;max-width:34em}
+
+/* 步骤 */
+.steps{margin-top:28px;border-top:1px solid var(--hairline)}
+.steps li{list-style:none;display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--hairline)}
+.steps .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on_primary);
+ font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps .bd{min-width:0;flex:1 1 auto}
+.steps .t{font-size:17px;font-weight:600;letter-spacing:-.374px;line-height:1.24}
+.steps .meta{margin:10px 0 0;display:grid;gap:6px}
+.steps .row{display:flex;gap:10px;font-size:14px;line-height:1.5;letter-spacing:-.224px;color:var(--ink80)}
+.steps .row b{flex:0 0 68px;font-weight:600;color:var(--ink48);font-size:13px}
+.steps .row span{min-width:0}
+.steps .tip{font-size:14px;line-height:1.5;color:var(--ink80);padding-left:14px;border-left:2px solid var(--red);margin-top:8px}
+
+/* 图 */
+.shot{margin-top:24px;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);overflow:hidden}
+.shot img{width:100%}
+.shot .cap{font-size:12px;letter-spacing:-.12px;color:var(--ink48);padding:10px 18px;border-top:1px solid var(--divider);
+ background:var(--pearl);display:flex;justify-content:space-between;gap:12px}
+.tile.dark .shot{background:var(--tile3);border-color:rgba(255,255,255,.12)}
+.tile.dark .shot .cap{background:var(--tile2);border-color:rgba(255,255,255,.1);color:var(--muted_dark)}
+
+/* 三主线 */
+.tracks{display:grid;gap:20px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.track{background:var(--tile3);border-radius:var(--r-lg);padding:24px}
+.track .k{font-size:12px;color:var(--link);letter-spacing:.04em}
+.track .t{font-size:21px;font-weight:600;letter-spacing:.231px;margin:8px 0 0}
+.track ul{list-style:none;margin:12px 0 0;display:grid;gap:5px}
+.track li{font-size:14px;line-height:1.43;color:var(--muted_dark);letter-spacing:-.224px}
+
+/* 视频区 */
+.vidwrap{margin-top:28px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.vidbox{background:var(--tile3);border-radius:var(--r-lg);padding:24px}
+.vidbox video{width:100%;border-radius:var(--r-md);background:#000}
+.vidbox .t{font-size:17px;font-weight:600;letter-spacing:-.374px}
+.vidbox .d{font-size:14px;line-height:1.43;color:var(--muted_dark);margin:6px 0 14px;letter-spacing:-.224px}
+.qrbox{background:var(--tile3);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.qrbox img{width:190px;border-radius:var(--r-sm)}
+.qrbox .t{font-size:17px;font-weight:600;margin-top:16px}
+.qrbox .d{font-size:14px;color:var(--muted_dark);margin:6px 0 0}
+
+/* 底 */
+.foot{background:var(--parchment);color:var(--ink80);padding:56px 20px calc(48px + env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot .lg{font-size:21px;font-weight:600;letter-spacing:.231px;color:var(--ink)}
+.foot .fn{font-size:12px;letter-spacing:-.12px;color:var(--ink48);line-height:1.3;margin-top:8px}
+.foot .lk{font-size:17px;line-height:2.41;letter-spacing:-.374px;color:var(--ink80)}
+.foot .lk a{display:block}
+
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.on{display:block}
+.lb img{width:auto;max-width:none;margin:0 auto;padding:12px}
+.lb .x{position:fixed;top:12px;right:14px;color:#fff;font-size:26px;line-height:1;padding:10px;background:rgba(210,210,215,.64);border-radius:50%}
+
+@media (max-width:734px){
+ .hero h1{font-size:34px}
+ .hero .lead{font-size:19px}
+ .chap h2{font-size:28px}
+ .tile{padding:48px 20px}
+ .steps .row{flex-direction:column;gap:2px}
+ .steps .row b{flex:none}
+}
+@media (max-width:419px){
+ .hero h1{font-size:28px}
+ .chap h2{font-size:24px}
+ .gnav .r span{display:none}
+}
+</style></head><body>
+<nav class="gnav"><div class="l"><span class="mark">海康互联</span><span>操作指引</span><span>住户端</span></div><div class="r"><span class="num">11 页 · 35 步</span></div></nav>
+<div class="snav"><div class="in"><div class="cat">操作指引</div><div class="r"><a class="lk" href="#toc">目录</a><a class="lk" href="anim.html">动画版</a></div></div></div>
+<section class="tile white"><div class="wrap hero"><div class="eyebrow">业主与住户操作手册</div><h1>海康互联：业主与住户<br>操作指引</h1><p class="lead">面向<span class="nw">新睿广场</span>业主与住户的实操手册，<span class="nw">扫码</span>、住户登记、<span class="nw">添加家属</span>、<span class="nw">邀约访客</span>与<span class="nw">远程开门</span>，按页照着做即可。</p>
+<div class="cta"><a class="btn primary" href="#c1">开始阅读<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="altlinks"><a href="anim.html">动画教程版</a><span>·</span><a href="hik-guide.pdf">A4 打印版</a><span>·</span><a href="share-card.jpg">微信长图</a></div>
+<div class="render"><img src="p/poster.jpg" alt="住户扫码加入小区海报"><div class="rendcap">住户邀请二维码 · 实物</div></div>
+</div></section>
+<section class="tile parch" id="toc"><div class="wrap"><h2 style="font-size:28px;font-weight:600;letter-spacing:-.374px">全部流程</h2><p style="font-size:14px;color:var(--ink48);margin-top:6px">共 11 页、35 个步骤</p><div class="grid g2">
+<a class="card" href="#c1"><div class="k num">第 1 页</div><div class="t">住户人脸系统信息采集流程</div><div class="d">扫码 → 住户邀请 → 信息采集</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c2"><div class="k num">第 2 页</div><div class="t">加入小区登记表 · 填写信息</div><div class="d">姓名 / 电话 / 验证码 / 协议</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c3"><div class="k num">第 3 页</div><div class="t">加入小区登记表 · 人脸照片授权</div><div class="d">上传人脸 → 采集方式 → 同意并继续</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c4"><div class="k num">第 4 页</div><div class="t">加入小区登记表 · 选择房屋</div><div class="d">居住房屋 → 选择位置 → 确定</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c5"><div class="k num">第 5 页</div><div class="t">加入小区登记表 · 选择住户身份</div><div class="d">业主 / 家属 / 租户 → 去登记</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c6"><div class="k num">第 6 页</div><div class="t">我的房屋功能打开方法</div><div class="d">首页九宫格 → 我的应用 → 我的房屋</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c7"><div class="k num">第 7 页</div><div class="t">我的房屋 · 添加住户入口</div><div class="d">房屋 → 住户信息 → 添加住户</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c8"><div class="k num">第 8 页</div><div class="t">添加住户 · 表单填写</div><div class="d">基础信息 / 人脸 / 房屋 / 证明照片 → 提交</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c9"><div class="k num">第 9 页</div><div class="t">业主邀约访客</div><div class="d">首页访客 → 去邀请 → 微信分享链接</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c10"><div class="k num">第 10 页</div><div class="t">访客自助预约</div><div class="d">去填写 → 到访地址 → 有效期与次数</div><div class="go">查看步骤 →</div></a>
+<a class="card" href="#c11"><div class="k num">第 11 页</div><div class="t">远程开门与可视对讲</div><div class="d">一键开门 / 远程控梯 → 来电开门</div><div class="go">查看步骤 →</div></a>
+</div></div></section>
+<section class="tile dark"><div class="wrap"><div class="eyebrow" style="font-size:14px;color:var(--muted_dark)">三条主线</div><h2 style="font-size:34px;font-weight:600;letter-spacing:-.374px;margin-top:8px">从扫码进门到远程开门</h2><div class="tracks"><div class="track"><div class="k">第一步</div><div class="t">登记进小区</div><ul><li>住户人脸系统信息采集流程</li><li>加入小区登记表</li><li>人脸照片授权</li><li>选择房屋与住户身份</li></ul></div><div class="track"><div class="k">第二步</div><div class="t">我的房屋</div><ul><li>我的房屋功能打开方法</li><li>添加住户入口</li><li>添加住户表单填写</li></ul></div><div class="track"><div class="k">第三步</div><div class="t">访客与开门</div><ul><li>业主邀约访客</li><li>访客自助预约</li><li>远程开门与可视对讲</li></ul></div></div></div></section>
+<div class="tile white"><div class="wrap">
+<section class="chap" id="c1">
+<div class="kicker"><span class="no num">第 1 页</span><span class="path">扫码 → 住户邀请 → 信息采集</span></div>
+<h2>住户人脸系统信息采集流程</h2>
+<p class="intro">住户第一次使用时的入口。扫的是小区住户邀请二维码，扫完在手机里完成信息填写和人脸采集。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">打开微信扫一扫，扫住户邀请二维码</div><div class="meta">
+<div class="row"><b>在哪</b><span>微信首页右上角「+」→「扫一扫」</span></div>
+<div class="row"><b>做什么</b><span>对准小区张贴或物业提供的住户邀请二维码</span></div>
+<div class="row"><b>完成标志</b><span>手机自动打开「加入小区登记表」页面</span></div>
+</div>
+<div class="tip">扫的是住户邀请码，不是物业公众号码</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">按三步完成加入</div><div class="meta">
+<div class="row"><b>在哪</b><span>二维码下方流程条：微信扫码 → 填写信息 → 加入小区</span></div>
+<div class="row"><b>做什么</b><span>扫码后依次走完「填写信息」与「加入小区」</span></div>
+<div class="row"><b>完成标志</b><span>页面提示加入成功，可在「我的房屋」看到房间</span></div>
+</div>
+<div class="tip">中途退出可重新扫码，填写内容不会保留</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">三步条看懂整个流程</div><div class="meta">
+<div class="row"><b>在哪</b><span>二维码下方的流程条</span></div>
+<div class="row"><b>做什么</b><span>按 微信扫码 → 填写信息 → 加入小区 的顺序走</span></div>
+<div class="row"><b>完成标志</b><span>三步全部点亮，页面提示加入成功</span></div>
+</div>
+<div class="tip">流程条上的圆点表示进度，中断后重新扫码会回到第一步</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/01_m.jpg" alt="原图第 1 页" data-full="p/01.jpg"><div class="cap"><span>原图第 1 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c2">
+<div class="kicker"><span class="no num">第 2 页</span><span class="path">姓名 / 电话 / 验证码 / 协议</span></div>
+<h2>加入小区登记表 · 填写信息</h2>
+<p class="intro">登记表单的上半段。三项信息填完、验证码收到、协议勾上，才能进入下一步。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">填写姓名</div><div class="meta">
+<div class="row"><b>在哪</b><span>登记表第一行「姓名」</span></div>
+<div class="row"><b>做什么</b><span>填住户本人真实姓名</span></div>
+<div class="row"><b>完成标志</b><span>输入框显示已填姓名</span></div>
+</div>
+<div class="tip">需与房屋产权或租赁证明一致</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">填写手机号</div><div class="meta">
+<div class="row"><b>在哪</b><span>登记表第二行「手机号」</span></div>
+<div class="row"><b>做什么</b><span>填本人常用手机号，后续接收验证码与开门通知都用它</span></div>
+<div class="row"><b>完成标志</b><span>输入框显示 11 位号码</span></div>
+</div>
+<div class="tip">号码留空或填错，后续收不到验证码</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">发送并填写验证码</div><div class="meta">
+<div class="row"><b>在哪</b><span>第三行「验证码」与右侧「发送验证码」</span></div>
+<div class="row"><b>做什么</b><span>点「发送验证码」，把短信里的 6 位数字填入</span></div>
+<div class="row"><b>完成标志</b><span>验证码框显示 6 位数字</span></div>
+</div>
+<div class="tip">需真实手机号；收不到就检查号码或稍后重发</div>
+</div></li>
+<li><span class="n num">4</span><div class="bd">
+<div class="t">阅读并同意协议</div><div class="meta">
+<div class="row"><b>在哪</b><span>表单底部勾选框与协议链接</span></div>
+<div class="row"><b>做什么</b><span>勾选《海康通行证服务协议》《海康通行证隐私政策》《海康互联隐私政策》等</span></div>
+<div class="row"><b>完成标志</b><span>勾选框变为已选中，「下一步」可点击</span></div>
+</div>
+<div class="tip">人脸照片属敏感信息，授权说明在下一步单独确认</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/02_m.jpg" alt="原图第 2 页" data-full="p/02.jpg"><div class="cap"><span>原图第 2 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c3">
+<div class="kicker"><span class="no num">第 3 页</span><span class="path">上传人脸 → 采集方式 → 同意并继续</span></div>
+<h2>加入小区登记表 · 人脸照片授权</h2>
+<p class="intro">人脸照片用于门禁通行与考勤，属个人敏感信息。选填项，但一旦上传需要单独授权。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">点击人脸照片上传位</div><div class="meta">
+<div class="row"><b>在哪</b><span>「人脸信息」虚线上传框</span></div>
+<div class="row"><b>做什么</b><span>点击上传位，选填项，不上传也可继续</span></div>
+<div class="row"><b>完成标志</b><span>弹出采集方式选择面板</span></div>
+</div>
+<div class="tip">需开启 APP 相机与存储权限，照片不超过 5M，按【拍摄须知】上传</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">选择采集方式</div><div class="meta">
+<div class="row"><b>在哪</b><span>底部弹出的选择面板</span></div>
+<div class="row"><b>做什么</b><span>手机拍照录入，或从相册录入</span></div>
+<div class="row"><b>完成标志</b><span>照片回填到人脸信息框</span></div>
+</div>
+<div class="tip">选「取消」则本项留空</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">阅读人脸授权说明</div><div class="meta">
+<div class="row"><b>在哪</b><span>「是否同意上传人脸照片」弹窗</span></div>
+<div class="row"><b>做什么</b><span>阅读用途与个人敏感信息说明</span></div>
+<div class="row"><b>完成标志</b><span>弹窗底部两个按钮可点</span></div>
+</div>
+<div class="tip">上传非本人人脸，须事先获得本人单独同意</div>
+</div></li>
+<li><span class="n num">4</span><div class="bd">
+<div class="t">点击「同意并继续」</div><div class="meta">
+<div class="row"><b>在哪</b><span>弹窗右下角按钮</span></div>
+<div class="row"><b>做什么</b><span>同意后继续，未授权则无法上传</span></div>
+<div class="row"><b>完成标志</b><span>返回登记表，继续填写房屋信息</span></div>
+</div>
+<div class="tip">授权用于人脸识别开门和打卡功能</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/03_m.jpg" alt="原图第 3 页" data-full="p/03.jpg"><div class="cap"><span>原图第 3 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c4">
+<div class="kicker"><span class="no num">第 4 页</span><span class="path">居住房屋 → 选择位置 → 确定</span></div>
+<h2>加入小区登记表 · 选择房屋</h2>
+<p class="intro">把房屋关联到人。选择后房屋信息会自动带回表单，后面不用再填。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">点击「居住房屋（选择）」</div><div class="meta">
+<div class="row"><b>在哪</b><span>「房屋信息」区域的居住房屋一栏</span></div>
+<div class="row"><b>做什么</b><span>点击后弹出房屋位置选择面板</span></div>
+<div class="row"><b>完成标志</b><span>弹出「选择房屋位置」窗口</span></div>
+</div>
+<div class="tip">标星为必填项</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">选择房屋位置</div><div class="meta">
+<div class="row"><b>在哪</b><span>弹窗表格：聚类别名 / 标准名称</span></div>
+<div class="row"><b>做什么</b><span>按幢、单元选到目标房屋，如「新睿广场 1 幢」</span></div>
+<div class="row"><b>完成标志</b><span>选中项高亮</span></div>
+</div>
+<div class="tip">找不到对应房屋时联系物业核对房屋编号</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">点「确定」</div><div class="meta">
+<div class="row"><b>在哪</b><span>弹窗底部「确定」</span></div>
+<div class="row"><b>做什么</b><span>确认选择</span></div>
+<div class="row"><b>完成标志</b><span>回到登记表，房屋信息已自动带入</span></div>
+</div>
+<div class="tip">填错可重新进入该弹窗修改</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/04_m.jpg" alt="原图第 4 页" data-full="p/04.jpg"><div class="cap"><span>原图第 4 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c5">
+<div class="kicker"><span class="no num">第 5 页</span><span class="path">业主 / 家属 / 租户 → 去登记</span></div>
+<h2>加入小区登记表 · 选择住户身份</h2>
+<p class="intro">声明住户与房屋的关系。选错会影响审核与后续权限，可在房屋详情里改。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">点击「所属身份」</div><div class="meta">
+<div class="row"><b>在哪</b><span>房屋信息区「所属身份」一栏</span></div>
+<div class="row"><b>做什么</b><span>点击后弹出身份选择面板</span></div>
+<div class="row"><b>完成标志</b><span>弹出「选择住户身份」窗口</span></div>
+</div>
+<div class="tip">标星为必填项</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">选业主 / 家属 / 租户</div><div class="meta">
+<div class="row"><b>在哪</b><span>面板内三个选项</span></div>
+<div class="row"><b>做什么</b><span>按实际情况选择身份</span></div>
+<div class="row"><b>完成标志</b><span>面板收起，身份显示在表单上</span></div>
+</div>
+<div class="tip">业主＝产权人，家属＝同住家人，租户＝承租人</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">点「去登记」</div><div class="meta">
+<div class="row"><b>在哪</b><span>表单底部主按钮</span></div>
+<div class="row"><b>做什么</b><span>提交住户登记申请</span></div>
+<div class="row"><b>完成标志</b><span>等待物业审核，或按管理员设置直接通过</span></div>
+</div>
+<div class="tip">需审核时，管理员审批通过后生效</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/05_m.jpg" alt="原图第 5 页" data-full="p/05.jpg"><div class="cap"><span>原图第 5 页</span><span>点按放大</span></div></div>
+</section>
+</div></div>
+<div class="tile parch"><div class="wrap">
+<section class="chap" id="c6">
+<div class="kicker"><span class="no num">第 6 页</span><span class="path">首页九宫格 → 我的应用 → 我的房屋</span></div>
+<h2>我的房屋功能打开方法</h2>
+<p class="intro">所有房屋相关功能都从这个入口进：开门、控梯、管理住户、邀约访客。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">首页右上角九宫格入口</div><div class="meta">
+<div class="row"><b>在哪</b><span>APP 首页右上角的应用中心图标</span></div>
+<div class="row"><b>做什么</b><span>点击进入「我的应用」</span></div>
+<div class="row"><b>完成标志</b><span>进入按场景分类的应用列表</span></div>
+</div>
+<div class="tip">不要点首页中部横幅，那是流量套餐推广</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">小区服务 → 我的房屋</div><div class="meta">
+<div class="row"><b>在哪</b><span>「我的应用」的小区服务分组</span></div>
+<div class="row"><b>做什么</b><span>点击绿色房屋图标「我的房屋」</span></div>
+<div class="row"><b>完成标志</b><span>进入我的房屋页面，可见一键开门与远程控梯</span></div>
+</div>
+<div class="tip">提示暂无梯控权限时，需联系管理员授权</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/06_m.jpg" alt="原图第 6 页" data-full="p/06.jpg"><div class="cap"><span>原图第 6 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c7">
+<div class="kicker"><span class="no num">第 7 页</span><span class="path">房屋 → 住户信息 → 添加住户</span></div>
+<h2>我的房屋 · 添加住户入口</h2>
+<p class="intro">给家人开通门禁权限的入口。在房屋详情里操作，不是全局设置。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">从首页进入房屋相关入口</div><div class="meta">
+<div class="row"><b>在哪</b><span>首页常用功能区</span></div>
+<div class="row"><b>做什么</b><span>按需从常用区进入房屋或访客功能</span></div>
+<div class="row"><b>完成标志</b><span>到达房屋相关页面</span></div>
+</div>
+<div class="tip">「访客」「通行记录」也在同一区域</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">我的房屋列表选房屋</div><div class="meta">
+<div class="row"><b>在哪</b><span>我的房屋列表，如「新睿广场 / 1 幢 / 1 单元 / 101」</span></div>
+<div class="row"><b>做什么</b><span>点击目标房屋进入详情</span></div>
+<div class="row"><b>完成标志</b><span>进入房屋住户信息页</span></div>
+</div>
+<div class="tip">多个房屋时注意核对幢、单元、房号</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">点「添加住户」</div><div class="meta">
+<div class="row"><b>在哪</b><span>房屋住户信息页底部</span></div>
+<div class="row"><b>做什么</b><span>点击「添加住户」进入表单</span></div>
+<div class="row"><b>完成标志</b><span>打开添加住户表单</span></div>
+</div>
+<div class="tip">同时存在「删除住户」，两者不要点错</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/07_m.jpg" alt="原图第 7 页" data-full="p/07.jpg"><div class="cap"><span>原图第 7 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c8">
+<div class="kicker"><span class="no num">第 8 页</span><span class="path">基础信息 / 人脸 / 房屋 / 证明照片 → 提交</span></div>
+<h2>添加住户 · 表单填写</h2>
+<p class="intro">给家属开权限的表单。开通账号后家属能自己登录；不开通账号则无需填手机号。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">基础信息：开通账号与家属姓名</div><div class="meta">
+<div class="row"><b>在哪</b><span>「基础信息」区</span></div>
+<div class="row"><b>做什么</b><span>按需打开「开通账号」开关，填家属姓名</span></div>
+<div class="row"><b>完成标志</b><span>开关状态与姓名已生效</span></div>
+</div>
+<div class="tip">开通账号＝可登录并使用一键开门、来电接听</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">开通账号后需填手机号</div><div class="meta">
+<div class="row"><b>在哪</b><span>家属手机号与验证码</span></div>
+<div class="row"><b>做什么</b><span>填家属本人手机号，填入收到的验证码</span></div>
+<div class="row"><b>完成标志</b><span>手机号与验证码两栏填好</span></div>
+</div>
+<div class="tip">验证码需询问家属本人；关闭开通账号则无需手机号</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">人脸信息与房屋信息</div><div class="meta">
+<div class="row"><b>在哪</b><span>「人脸信息」「房屋信息」两区</span></div>
+<div class="row"><b>做什么</b><span>人脸照片选填，房屋信息自动带入，选择住户身份</span></div>
+<div class="row"><b>完成标志</b><span>住户身份已选定</span></div>
+</div>
+<div class="tip">人脸照片不超过 5M</div>
+</div></li>
+<li><span class="n num">4</span><div class="bd">
+<div class="t">证明照片</div><div class="meta">
+<div class="row"><b>在哪</b><span>「证明照片」上传区</span></div>
+<div class="row"><b>做什么</b><span>上传证明材料</span></div>
+<div class="row"><b>完成标志</b><span>照片缩略图出现</span></div>
+</div>
+<div class="tip">最多三张，每张不超过 10M</div>
+</div></li>
+<li><span class="n num">5</span><div class="bd">
+<div class="t">同意协议后提交申请</div><div class="meta">
+<div class="row"><b>在哪</b><span>表单底部协议勾选与「提交申请」</span></div>
+<div class="row"><b>做什么</b><span>勾选协议后提交</span></div>
+<div class="row"><b>完成标志</b><span>提示提交成功，进入审核或直接通过</span></div>
+</div>
+<div class="tip">需审核时等待物业处理</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/08_m.jpg" alt="原图第 8 页" data-full="p/08.jpg"><div class="cap"><span>原图第 8 页</span><span>点按放大</span></div></div>
+</section>
+</div></div>
+<div class="tile white"><div class="wrap">
+<section class="chap" id="c9">
+<div class="kicker"><span class="no num">第 9 页</span><span class="path">首页访客 → 去邀请 → 微信分享链接</span></div>
+<h2>业主邀约访客</h2>
+<p class="intro">业主自己发起的访客邀请。生成链接发给访客，访客自己填预约信息。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">首页「访客」入口</div><div class="meta">
+<div class="row"><b>在哪</b><span>APP 首页常用功能区「访客」</span></div>
+<div class="row"><b>做什么</b><span>点击进入访客管理</span></div>
+<div class="row"><b>完成标志</b><span>进入「我的访客」页面</span></div>
+</div>
+<div class="tip">与「访客自助预约」两个页签别走错</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">点「去邀请」</div><div class="meta">
+<div class="row"><b>在哪</b><span>我的访客页面的邀请卡片</span></div>
+<div class="row"><b>做什么</b><span>点击「去邀请」创建访客邀请</span></div>
+<div class="row"><b>完成标志</b><span>生成邀请链接</span></div>
+</div>
+<div class="tip">提示：邀请访客自助填写预约信息</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">打开链接并微信分享</div><div class="meta">
+<div class="row"><b>在哪</b><span>链接页面的「打开链接」与微信按钮</span></div>
+<div class="row"><b>做什么</b><span>把链接发给访客</span></div>
+<div class="row"><b>完成标志</b><span>访客收到链接并可填写预约信息</span></div>
+</div>
+<div class="tip">分享前确认链接有效期设置</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/09_m.jpg" alt="原图第 9 页" data-full="p/09.jpg"><div class="cap"><span>原图第 9 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c10">
+<div class="kicker"><span class="no num">第 10 页</span><span class="path">去填写 → 到访地址 → 有效期与次数</span></div>
+<h2>访客自助预约</h2>
+<p class="intro">访客侧的填写与业主侧的记录查看，两边拼起来才是一条完整的到访流程。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">首页访客入口</div><div class="meta">
+<div class="row"><b>在哪</b><span>APP 首页常用功能区</span></div>
+<div class="row"><b>做什么</b><span>进入访客功能</span></div>
+<div class="row"><b>完成标志</b><span>到达我的访客页面</span></div>
+</div>
+<div class="tip">本页展示的是访客端填写与业主端记录</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">点「去填写」</div><div class="meta">
+<div class="row"><b>在哪</b><span>我的访客页面的填写入口</span></div>
+<div class="row"><b>做什么</b><span>填写访客信息，短信邀请访客来访</span></div>
+<div class="row"><b>完成标志</b><span>生成访客邀约记录</span></div>
+</div>
+<div class="tip">同时会向访客手机发送短信邀请</div>
+</div></li>
+<li><span class="n num">3</span><div class="bd">
+<div class="t">访客填写到访信息</div><div class="meta">
+<div class="row"><b>在哪</b><span>「访客邀约」详情页</span></div>
+<div class="row"><b>做什么</b><span>填写到访地址、通行方式</span></div>
+<div class="row"><b>完成标志</b><span>地址与通行方式已保存</span></div>
+</div>
+<div class="tip">通行方式决定访客怎么进小区</div>
+</div></li>
+<li><span class="n num">4</span><div class="bd">
+<div class="t">有效期与通行次数</div><div class="meta">
+<div class="row"><b>在哪</b><span>详情页的有效时间、通行次数、访客姓名</span></div>
+<div class="row"><b>做什么</b><span>设置有效时间与允许的通行次数</span></div>
+<div class="row"><b>完成标志</b><span>约束条件生效，访客到期或超次即失效</span></div>
+</div>
+<div class="tip">仅展示近 6 个月数据</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/10_m.jpg" alt="原图第 10 页" data-full="p/10.jpg"><div class="cap"><span>原图第 10 页</span><span>点按放大</span></div></div>
+</section>
+<section class="chap" id="c11">
+<div class="kicker"><span class="no num">第 11 页</span><span class="path">一键开门 / 远程控梯 → 来电开门</span></div>
+<h2>远程开门与可视对讲</h2>
+<p class="intro">业主不在家时给访客开门、给快递上楼。设备绑定与授权由物业开通。</p>
+<ol class="steps">
+<li><span class="n num">1</span><div class="bd">
+<div class="t">首页一键开门 / 远程控梯</div><div class="meta">
+<div class="row"><b>在哪</b><span>首页「远程开门」模块</span></div>
+<div class="row"><b>做什么</b><span>选择已绑定的门禁设备执行开门或控梯</span></div>
+<div class="row"><b>完成标志</b><span>门锁动作完成</span></div>
+</div>
+<div class="tip">设备编号形如 DS-K1L-C4513901；提示无权限时联系管理员授权</div>
+</div></li>
+<li><span class="n num">2</span><div class="bd">
+<div class="t">来电界面：开门或拒绝</div><div class="meta">
+<div class="row"><b>在哪</b><span>可视对讲来电界面</span></div>
+<div class="row"><b>做什么</b><span>「一键开门」远程解锁，或「拒绝」挂断</span></div>
+<div class="row"><b>完成标志</b><span>来电结束，通行记录生成</span></div>
+</div>
+<div class="tip">通话中可双向语音确认访客身份</div>
+</div></li>
+</ol>
+<div class="shot"><img src="p/11_m.jpg" alt="原图第 11 页" data-full="p/11.jpg"><div class="cap"><span>原图第 11 页</span><span>点按放大</span></div></div>
+</section>
+</div></div>
+<section class="tile dark2"><div class="wrap"><h2 style="font-size:34px;font-weight:600;letter-spacing:-.374px">竖版动画教程</h2><p style="font-size:17px;color:var(--muted_dark);margin-top:8px">35 步逐帧推近，标出每一步要点的位置，约 2 分 40 秒。</p><div class="vidwrap"><div class="vidbox"><div class="t">在微信里直接播放</div><div class="d">竖版视频，可转发到业主群或物业工作群</div><video controls playsinline preload="none" poster="p/01_m.jpg" src="video/hik-guide.mp4"></video><div style="margin-top:14px"><a class="btn primary" href="anim.html">打开自动播放版</a></div></div><div class="qrbox"><img src="p/poster.jpg" alt="住户邀请二维码"><div class="t">住户邀请二维码</div><div class="d">住户扫一扫即可进入登记流程</div></div></div></div></section>
+<section class="tile parch"><div class="wrap" style="text-align:center"><h2 style="font-size:28px;font-weight:600;letter-spacing:-.374px">需要打印给现场住户？</h2><p style="font-size:17px;color:var(--ink80);margin:10px auto 0;max-width:30em">已导出 A4 竖版 PDF，每页一张，可直接打印张贴在物业服务中心，或打印后交给不习惯用手机的住户。</p><div class="cta" style="justify-content:center;margin-top:22px"><a class="btn primary" href="hik-guide.pdf">下载 A4 打印版</a><a class="btn ghost" href="share-card.jpg">下载微信长图</a></div></div></section>
+<footer class="foot"><div class="wrap"><div><div class="lg">海康互联 操作指引</div><div class="fn">%s<br>依据海康互联官方操作指引图整理</div></div><div class="lk"><a href="#toc">目录</a><a href="anim.html">动画教程版</a><a href="hik-guide.pdf">A4 打印版</a><a href="share-card.jpg">微信长图</a></div></div></footer>
+<div class="lb" id="lb"><span class="x" id="lbx">×</span><img id="lbi" alt="放大查看"></div>
+<script>(function(){var lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+function open(s){lbi.src=s;lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');lbi.removeAttribute('src');document.body.style.overflow=''}
+document.querySelectorAll('.shot img').forEach(function(im){im.addEventListener('click',function(){open(im.getAttribute('data-full')||im.src)})});
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();</script>
+</body></html>
