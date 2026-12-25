@@ -1,86 +1,103 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>动画教程｜海康互联 App 操作指引</title>
+<meta name="theme-color" content="#0b0d14">
+<title>动画教程：海康互联操作指引</title>
 <style>
+:root{
+  --bg:#0b0d14; --surface:#11141c; --raised:#1a1e28;
+  --line:rgba(238,240,245,.09); --line-soft:rgba(238,240,245,.06);
+  --text:#eef0f5; --text2:#a3a9b8; --muted:#7a8296;
+  --accent:#4d8bff; --note:#ff6b5e;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;background:#0b1020;color:#fff;
- overflow:hidden;-webkit-text-size-adjust:100%}
-#stage{position:fixed;inset:0;overflow:hidden;background:#0b1020}
+body{background:var(--bg);color:var(--text);overflow:hidden;height:100%;
+ font-family:"PingFang SC","Noto Sans SC","HarmonyOS Sans SC","Source Han Sans SC","Microsoft YaHei",-apple-system,sans-serif;
+ -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+#stage{position:fixed;inset:0;overflow:hidden}
 #page{position:absolute;top:0;left:0;transform-origin:0 0}
-.topbar{position:absolute;top:0;left:0;right:0;height:104px;padding:14px 16px 0;background:#0b1020;z-index:5}
-.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#0b5cff}
-.topbar h1{font-size:15px;font-weight:600;letter-spacing:.3px}
-.topbar .pg{font-size:12px;opacity:.72;margin-top:3px}
-.capbox{position:absolute;left:0;right:0;bottom:0;padding:34px 18px calc(18px + env(safe-area-inset-bottom));
- background:linear-gradient(0deg,rgba(6,9,16,.96) 45%,rgba(6,9,16,0));z-index:5}
-.capbox .step{font-size:12px;color:#7ea6ff;letter-spacing:.5px}
-.capbox .tt{font-size:19px;font-weight:700;margin:5px 0 8px;line-height:1.4}
+.topbar{position:absolute;top:0;left:0;right:0;height:56px;padding:0 16px;background:var(--bg);
+ border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;z-index:5;gap:12px}
+.topbar .ttl{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .pos{font-size:12px;color:var(--muted);flex:0 0 auto}
+.capbox{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+ padding:14px 16px calc(16px + env(safe-area-inset-bottom));z-index:5}
+.capbox .st{font-size:12px;color:var(--accent);letter-spacing:.03em}
+.capbox .tt{font-size:18px;font-weight:600;line-height:1.4;margin:5px 0 8px;color:var(--text)}
 .capbox ul{list-style:none}
-.capbox li{font-size:14px;opacity:.88;padding-left:15px;position:relative;margin-bottom:3px}
-.capbox li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#4d8bff}
-.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.13);z-index:6}
-.bar i{display:block;height:100%;width:0;background:#3d84ff}
-.ctrl{position:absolute;right:12px;top:112px;z-index:7;display:flex;gap:8px}
-.ctrl button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);
- color:#fff;font-size:16px;line-height:1}
-.hint{position:absolute;left:16px;bottom:calc(146px + env(safe-area-inset-bottom));font-size:12px;opacity:.45;z-index:5}
+.capbox li{font-size:13.5px;color:var(--text2);padding-left:14px;position:relative;margin-bottom:3px;line-height:1.55}
+.capbox li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.ctrl{position:absolute;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px}
+.ctrl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--raised);
+ color:var(--text);display:flex;align-items:center;justify-content:center;transition:background-color .14s var(--ease),transform .12s var(--ease)}
+.ctrl button:active{background:#222736;transform:scale(.97)}
+.ctrl button svg{width:17px;height:17px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);z-index:7}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.tap{position:absolute;top:56px;bottom:0;width:26%;z-index:4}
+.tap.l{left:0}.tap.r{right:0}
 </style></head><body>
 <div id="stage"><img id="page" src="p/01.jpg"></div>
-<div class="topbar"><h1>海康互联 App 操作指引</h1><div class="pg" id="pg"></div></div>
-<div class="ctrl"><button id="play">❚❚</button></div>
-<div class="capbox"><div class="step" id="cstep"></div><div class="tt" id="ctt"></div><ul id="cd"></ul></div>
-<div class="hint">点按左侧返回上一步 · 点按右侧进入下一步</div>
+<div class="topbar"><div class="ttl" id="ttl"></div><div class="pos num" id="pos"></div></div>
+<div class="capbox"><div class="st num" id="cstep"></div><div class="tt" id="ctt"></div><ul id="cd"></ul></div>
+<div class="ctrl"><button id="prev" aria-label="上一步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="play" aria-label="暂停"><svg id="pico" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg></button><button id="next" aria-label="下一步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="tap l" id="tapl"></div><div class="tap r" id="tapr"></div>
 <div class="bar"><i id="prog"></i></div>
-<script>var DATA={"steps": [{"p": 1, "hi": [244, 470, 543, 771], "crop": [200, 440, 600, 810], "t": "① 打开微信扫一扫，扫住户邀请二维码", "d": ["微信「扫一扫」扫描小区二维码", "扫描后进入住户邀请页"]}, {"p": 1, "hi": null, "crop": [150, 850, 660, 1030], "t": "② 三步完成加入：扫码 → 填写信息 → 加入小区", "d": ["扫码后填写个人信息", "再点「加入小区」完成登记"]}, {"p": 1, "hi": [699, 434, 1061, 532], "crop": [670, 400, 1100, 570], "t": "③ 页面右侧的操作说明", "d": ["原文：打开微信扫一扫，扫住户邀请二维码"]}, {"p": 2, "hi": [155, 306, 548, 360], "crop": [120, 270, 600, 400], "t": "① 填写姓名", "d": ["姓名填本人真实姓名"]}, {"p": 2, "hi": [155, 370, 548, 430], "crop": [120, 360, 600, 470], "t": "② 填写手机号", "d": ["填本人常用手机号", "后续接收验证码与开门通知都用它"]}, {"p": 2, "hi": [155, 438, 548, 527], "crop": [120, 430, 600, 560], "t": "③ 发送并填写验证码", "d": ["点「发送验证码」", "把短信验证码填入输入框"]}, {"p": 2, "hi": [136, 819, 576, 992], "crop": [110, 790, 620, 1010], "t": "④ 阅读并同意协议", "d": ["勾选《海康通行证服务协议》", "《海康通行证隐私政策》《海康互联隐私政策》等"]}, {"p": 3, "hi": [35, 545, 155, 614], "crop": [20, 510, 330, 660], "t": "① 点击人脸照片上传位", "d": ["人脸照片用于门禁通行与打卡", "需开启 APP 相机与存储权限，照片 ≤5M"]}, {"p": 3, "hi": [337, 741, 560, 909], "crop": [320, 700, 590, 960], "t": "② 选择采集方式", "d": ["手机拍照录入", "或 相册录入"]}, {"p": 3, "hi": [662, 740, 813, 794], "crop": [640, 700, 840, 830], "t": "③ 点击「同意并继续」", "d": ["人脸照片属个人敏感信息", "须单独授权后才可上传"]}, {"p": 4, "hi": [77, 517, 453, 586], "crop": [60, 480, 480, 620], "t": "① 点击「居住房屋（选择）」", "d": ["在房屋信息中选择自己居住的房间"]}, {"p": 4, "hi": [860, 718, 983, 776], "crop": [780, 660, 1050, 820], "t": "② 选择房屋位置", "d": ["按楼宇 / 单元选目标房屋", "如「新睿广场 1 幢」"]}, {"p": 4, "hi": [322, 587, 368, 633], "crop": [260, 550, 440, 670], "t": "③ 点「确定」", "d": ["回到登记表，房屋信息自动带入"]}, {"p": 5, "hi": [25, 619, 365, 688], "crop": [20, 560, 400, 720], "t": "① 点击「所属身份」", "d": ["选择住户与房屋的关系"]}, {"p": 5, "hi": [380, 635, 733, 915], "crop": [360, 600, 760, 950], "t": "② 选身份：业主 / 家属 / 租户", "d": ["按实际情况选择", "选错可在房屋详情里修改"]}, {"p": 5, "hi": [25, 815, 365, 884], "crop": [20, 790, 400, 920], "t": "③ 点「去登记」", "d": ["提交住户登记申请"]}, {"p": 6, "hi": [60, 205, 294, 225], "crop": [30, 170, 340, 270], "t": "① 首页右上角九宫格入口", "d": ["点击应用中心图标", "进入「我的应用」"]}, {"p": 6, "hi": [329, 268, 399, 331], "crop": [300, 240, 430, 360], "t": "② 小区服务 → 我的房屋", "d": ["在「小区服务」分组找到「我的房屋」", "可开门、控梯、管理住户"]}, {"p": 7, "hi": [68, 466, 155, 565], "crop": [40, 430, 200, 600], "t": "① 从首页进入房屋相关入口", "d": ["常用功能区的访客 / 通行记录等"]}, {"p": 7, "hi": [393, 342, 679, 459], "crop": [330, 300, 720, 500], "t": "② 我的房屋列表选房屋", "d": ["如 新睿广场 / 1 幢 / 1 单元 / 101"]}, {"p": 7, "hi": [845, 796, 1005, 866], "crop": [820, 760, 1030, 900], "t": "③ 点「添加住户」", "d": ["房屋详情 → 住户信息 → 添加住户", "为家人开通门禁权限"]}, {"p": 8, "hi": [390, 204, 493, 274], "crop": [370, 170, 520, 310], "t": "① 基础信息：开通账号", "d": ["「开通账号」= 可登录并使用一键开门、来电接听", "必填：家属姓名"]}, {"p": 8, "hi": [616, 280, 979, 415], "crop": [595, 250, 1000, 450], "t": "② 开通账号后需填手机号", "d": ["家属手机号 + 验证码", "验证码需询问家属本人"]}, {"p": 8, "hi": null, "crop": [60, 430, 620, 700], "t": "③ 人脸信息与房屋信息", "d": ["人脸照片选填，≤5M", "房屋信息自动带入，需选择住户身份"]}, {"p": 8, "hi": null, "crop": [60, 650, 620, 900], "t": "④ 证明照片", "d": ["最多三张，每张 ≤10M"]}, {"p": 8, "hi": null, "crop": [595, 560, 1115, 900], "t": "⑤ 同意协议后提交申请", "d": ["勾选协议 → 点「提交申请」", "等待物业审批或直接通过"]}, {"p": 9, "hi": [120, 444, 257, 515], "crop": [100, 410, 290, 550], "t": "① 首页「访客」入口", "d": ["点击常用功能区的「访客」"]}, {"p": 9, "hi": [402, 493, 666, 559], "crop": [380, 460, 690, 590], "t": "② 点「去邀请」", "d": ["邀请访客自助填写预约信息"]}, {"p": 9, "hi": [722, 566, 986, 697], "crop": [700, 530, 1010, 730], "t": "③ 打开链接并微信分享", "d": ["把邀请链接发给访客", "访客填完自动到访"]}, {"p": 10, "hi": [124, 363, 193, 482], "crop": [100, 330, 220, 520], "t": "① 首页访客入口", "d": ["进入访客功能"]}, {"p": 10, "hi": [411, 409, 689, 484], "crop": [390, 380, 710, 520], "t": "② 点「去填写」", "d": ["填写访客信息，短信邀请访客来访"]}, {"p": 10, "hi": [749, 388, 1054, 604], "crop": [730, 360, 1115, 640], "t": "③ 访客填写到访信息", "d": ["到访地址", "通行方式"]}, {"p": 10, "hi": [749, 750, 1070, 884], "crop": [730, 720, 1115, 900], "t": "④ 有效期与通行次数", "d": ["设置有效时间", "限制访客通行次数"]}, {"p": 11, "hi": [103, 498, 468, 649], "crop": [80, 470, 490, 680], "t": "① 首页一键开门 / 远程控梯", "d": ["设备编号 DS-K1L-C4513901", "无权限请联系管理员授权"]}, {"p": 11, "hi": [653, 763, 728, 837], "crop": [600, 720, 800, 880], "t": "② 来电界面：开门或拒绝", "d": ["「拒绝」拒绝本次呼叫", "「一键开门」远程解锁"]}], "titles": {"1": "住户人脸系统信息采集流程", "2": "加入小区登记表 · 填写信息", "3": "加入小区登记表 · 人脸照片授权", "4": "加入小区登记表 · 选择房屋", "5": "加入小区登记表 · 选择住户身份", "6": "我的房屋功能打开方法", "7": "我的房屋 · 添加住户入口", "8": "添加住户 · 表单填写", "9": "业主邀约访客", "10": "访客自助预约", "11": "远程开门与可视对讲"}};</script>
+<script>var DATA={"steps": [{"p": 1, "pt": "住户人脸系统信息采集流程", "hi": [244, 470, 543, 771], "crop": [200, 440, 600, 810], "t": "打开微信扫一扫，扫住户邀请二维码", "d": ["微信「扫一扫」扫描小区二维码", "扫描后进入住户邀请页"]}, {"p": 1, "pt": "住户人脸系统信息采集流程", "hi": null, "crop": [150, 850, 660, 1030], "t": "三步完成加入：扫码 → 填写信息 → 加入小区", "d": ["扫码后填写个人信息", "再点「加入小区」完成登记"]}, {"p": 1, "pt": "住户人脸系统信息采集流程", "hi": [699, 434, 1061, 532], "crop": [670, 400, 1100, 570], "t": "页面右侧的操作说明", "d": ["原文：打开微信扫一扫，扫住户邀请二维码"]}, {"p": 2, "pt": "加入小区登记表 · 填写信息", "hi": [155, 306, 548, 360], "crop": [120, 270, 600, 400], "t": "填写姓名", "d": ["姓名填本人真实姓名"]}, {"p": 2, "pt": "加入小区登记表 · 填写信息", "hi": [155, 370, 548, 430], "crop": [120, 360, 600, 470], "t": "填写手机号", "d": ["填本人常用手机号", "后续接收验证码与开门通知都用它"]}, {"p": 2, "pt": "加入小区登记表 · 填写信息", "hi": [155, 438, 548, 527], "crop": [120, 430, 600, 560], "t": "发送并填写验证码", "d": ["点「发送验证码」", "把短信验证码填入输入框"]}, {"p": 2, "pt": "加入小区登记表 · 填写信息", "hi": [136, 819, 576, 992], "crop": [110, 790, 620, 1010], "t": "阅读并同意协议", "d": ["勾选《海康通行证服务协议》", "《海康通行证隐私政策》《海康互联隐私政策》等"]}, {"p": 3, "pt": "加入小区登记表 · 人脸照片授权", "hi": [35, 545, 155, 614], "crop": [20, 510, 330, 660], "t": "点击人脸照片上传位", "d": ["人脸照片用于门禁通行与打卡", "需开启 APP 相机与存储权限，照片 ≤5M"]}, {"p": 3, "pt": "加入小区登记表 · 人脸照片授权", "hi": [337, 741, 560, 909], "crop": [320, 700, 590, 960], "t": "选择采集方式", "d": ["手机拍照录入", "或 相册录入"]}, {"p": 3, "pt": "加入小区登记表 · 人脸照片授权", "hi": [662, 740, 813, 794], "crop": [640, 700, 840, 830], "t": "点击「同意并继续」", "d": ["人脸照片属个人敏感信息", "须单独授权后才可上传"]}, {"p": 4, "pt": "加入小区登记表 · 选择房屋", "hi": [77, 517, 453, 586], "crop": [60, 480, 480, 620], "t": "点击「居住房屋（选择）」", "d": ["在房屋信息中选择自己居住的房间"]}, {"p": 4, "pt": "加入小区登记表 · 选择房屋", "hi": [860, 718, 983, 776], "crop": [780, 660, 1050, 820], "t": "选择房屋位置", "d": ["按楼宇 / 单元选目标房屋", "如「新睿广场 1 幢」"]}, {"p": 4, "pt": "加入小区登记表 · 选择房屋", "hi": [322, 587, 368, 633], "crop": [260, 550, 440, 670], "t": "点「确定」", "d": ["回到登记表，房屋信息自动带入"]}, {"p": 5, "pt": "加入小区登记表 · 选择住户身份", "hi": [25, 619, 365, 688], "crop": [20, 560, 400, 720], "t": "点击「所属身份」", "d": ["选择住户与房屋的关系"]}, {"p": 5, "pt": "加入小区登记表 · 选择住户身份", "hi": [380, 635, 733, 915], "crop": [360, 600, 760, 950], "t": "选身份：业主 / 家属 / 租户", "d": ["按实际情况选择", "选错可在房屋详情里修改"]}, {"p": 5, "pt": "加入小区登记表 · 选择住户身份", "hi": [25, 815, 365, 884], "crop": [20, 790, 400, 920], "t": "点「去登记」", "d": ["提交住户登记申请"]}, {"p": 6, "pt": "我的房屋功能打开方法", "hi": [60, 205, 294, 225], "crop": [30, 170, 340, 270], "t": "首页右上角九宫格入口", "d": ["点击应用中心图标", "进入「我的应用」"]}, {"p": 6, "pt": "我的房屋功能打开方法", "hi": [329, 268, 399, 331], "crop": [300, 240, 430, 360], "t": "小区服务 → 我的房屋", "d": ["在「小区服务」分组找到「我的房屋」", "可开门、控梯、管理住户"]}, {"p": 7, "pt": "我的房屋 · 添加住户入口", "hi": [68, 466, 155, 565], "crop": [40, 430, 200, 600], "t": "从首页进入房屋相关入口", "d": ["常用功能区的访客 / 通行记录等"]}, {"p": 7, "pt": "我的房屋 · 添加住户入口", "hi": [393, 342, 679, 459], "crop": [330, 300, 720, 500], "t": "我的房屋列表选房屋", "d": ["如 新睿广场 / 1 幢 / 1 单元 / 101"]}, {"p": 7, "pt": "我的房屋 · 添加住户入口", "hi": [845, 796, 1005, 866], "crop": [820, 760, 1030, 900], "t": "点「添加住户」", "d": ["房屋详情 → 住户信息 → 添加住户", "为家人开通门禁权限"]}, {"p": 8, "pt": "添加住户 · 表单填写", "hi": [390, 204, 493, 274], "crop": [370, 170, 520, 310], "t": "基础信息：开通账号", "d": ["「开通账号」= 可登录并使用一键开门、来电接听", "必填：家属姓名"]}, {"p": 8, "pt": "添加住户 · 表单填写", "hi": [616, 280, 979, 415], "crop": [595, 250, 1000, 450], "t": "开通账号后需填手机号", "d": ["家属手机号 + 验证码", "验证码需询问家属本人"]}, {"p": 8, "pt": "添加住户 · 表单填写", "hi": null, "crop": [60, 430, 620, 700], "t": "人脸信息与房屋信息", "d": ["人脸照片选填，≤5M", "房屋信息自动带入，需选择住户身份"]}, {"p": 8, "pt": "添加住户 · 表单填写", "hi": null, "crop": [60, 650, 620, 900], "t": "证明照片", "d": ["最多三张，每张 ≤10M"]}, {"p": 8, "pt": "添加住户 · 表单填写", "hi": null, "crop": [595, 560, 1115, 900], "t": "同意协议后提交申请", "d": ["勾选协议 → 点「提交申请」", "等待物业审批或直接通过"]}, {"p": 9, "pt": "业主邀约访客", "hi": [120, 444, 257, 515], "crop": [100, 410, 290, 550], "t": "首页「访客」入口", "d": ["点击常用功能区的「访客」"]}, {"p": 9, "pt": "业主邀约访客", "hi": [402, 493, 666, 559], "crop": [380, 460, 690, 590], "t": "点「去邀请」", "d": ["邀请访客自助填写预约信息"]}, {"p": 9, "pt": "业主邀约访客", "hi": [722, 566, 986, 697], "crop": [700, 530, 1010, 730], "t": "打开链接并微信分享", "d": ["把邀请链接发给访客", "访客填完自动到访"]}, {"p": 10, "pt": "访客自助预约", "hi": [124, 363, 193, 482], "crop": [100, 330, 220, 520], "t": "首页访客入口", "d": ["进入访客功能"]}, {"p": 10, "pt": "访客自助预约", "hi": [411, 409, 689, 484], "crop": [390, 380, 710, 520], "t": "点「去填写」", "d": ["填写访客信息，短信邀请访客来访"]}, {"p": 10, "pt": "访客自助预约", "hi": [749, 388, 1054, 604], "crop": [730, 360, 1115, 640], "t": "访客填写到访信息", "d": ["到访地址", "通行方式"]}, {"p": 10, "pt": "访客自助预约", "hi": [749, 750, 1070, 884], "crop": [730, 720, 1115, 900], "t": "有效期与通行次数", "d": ["设置有效时间", "限制访客通行次数"]}, {"p": 11, "pt": "远程开门与可视对讲", "hi": [103, 498, 468, 649], "crop": [80, 470, 490, 680], "t": "首页一键开门 / 远程控梯", "d": ["设备编号 DS-K1L-C4513901", "无权限请联系管理员授权"]}, {"p": 11, "pt": "远程开门与可视对讲", "hi": [653, 763, 728, 837], "crop": [600, 720, 800, 880], "t": "来电界面：开门或拒绝", "d": ["「拒绝」拒绝本次呼叫", "「一键开门」远程解锁"]}]};</script>
 <script>
 (function(){
 var stage=document.getElementById('stage'),img=document.getElementById('page');
-var pg=document.getElementById('pg'),cstep=document.getElementById('cstep'),ctt=document.getElementById('ctt'),cd=document.getElementById('cd');
-var prog=document.getElementById('prog'),play=document.getElementById('play');
-var S=DATA.steps, i=0, t0=0, playing=true, DUR=4800, TOPB=104, PW=1672, PH=1780;
-function render(now){
-  var st=S[i], box=st.crop;
+var ttl=document.getElementById('ttl'),pos=document.getElementById('pos');
+var cstep=document.getElementById('cstep'),ctt=document.getElementById('ctt'),cd=document.getElementById('cd');
+var prog=document.getElementById('prog'),play=document.getElementById('play'),pico=document.getElementById('pico');
+var S=DATA.steps,i=0,t0=0,playing=true,DUR=5200,TOPB=56,PW=1672,PH=1780;
+var PLAY='<path d="M8 5.5v13l10-6.5z"/>', PAUSE='<rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/>';
+function frame(now){
+  var st=S[i],box=st.crop;
   var vw=stage.clientWidth, vh=stage.clientHeight-TOPB;
-  var cw=box[2]-box[0], ch=box[3]-box[1];
-  var e=Math.min(1,(now-t0)/1300); e=1-Math.pow(1-e,3);
-  var AR=vw/vh, tw,th,fw0,fh0,cw0,ch0,ww,hh;
+  var p=Math.min(1,(now-t0)/1400), e=1-Math.pow(1-p,3);
+  var X=1672*e+(box[0]-1672)*e, Y=1780*e+(box[1]-1780)*e;
+  var W=1672*e+(box[2]-box[0]-1672)*e, H=1780*e+(box[3]-box[1]-1780)*e;
+  // 以目标框为中心按画幅扩边，保证控件完整入画
+  var tw,th,fw0,fh0,cw0,ch0,ww,hh,AR=vw/vh;
   if(st.hi){ tw=st.hi[2]-st.hi[0]; th=st.hi[3]-st.hi[1];
     var m=Math.max(tw*0.9, th*0.9, 90);
     cw0=Math.max(0, st.hi[0]-m); ch0=Math.max(0, st.hi[1]-m);
     fw0=Math.min(1672, st.hi[2]+m)-cw0; fh0=Math.min(1780, st.hi[3]+m)-ch0;
-  } else {
-    cw0=box[0]; ch0=box[1]; fw0=cw; fh0=ch;
-  }
+  } else { cw0=box[0]; ch0=box[1]; fw0=box[2]-box[0]; fh0=box[3]-box[1]; }
   ww=fw0; hh=fh0;
-  if(ww/hh < AR){ var nw=hh*AR; cw0-=(nw-ww)/2; ww=nw; } else { var nh=ww/AR; ch0-=(nh-hh)/2; hh=nh; }
+  if(ww/hh<AR){ var nw=hh*AR; cw0-=(nw-ww)/2; ww=nw; } else { var nh=ww/AR; ch0-=(nh-hh)/2; hh=nh; }
   if(cw0<0) cw0=0; if(ch0<0) ch0=0;
   if(cw0+ww>1672) cw0=1672-ww; if(ch0+hh>1780) ch0=1780-hh;
   ww=Math.min(ww,1672-cw0); hh=Math.min(hh,1780-ch0);
-  var X=1672*e+(cw0-1672)*e, Y=1780*e+(ch0-1780)*e;
-  var W=1672*e+(ww-1672)*e, H=1780*e+(hh-1780)*e;
-  var q=Math.min(1,(now-t0)/DUR);
-  var sc=(vw/W)*(1+0.010*Math.sin(q*Math.PI*2));
-  var ox=vw/2-(X+W/2)*sc, oy=TOPB+vh/2-(Y+H/2)*sc;
+  var X2=1672*e+(cw0-1672)*e, Y2=1780*e+(ch0-1780)*e;
+  var W2=1672*e+(ww-1672)*e, H2=1780*e+(hh-1780)*e;
+  var sc=vw/W2;
+  var ox=vw/2-(X2+W2/2)*sc, oy=TOPB+vh/2-(Y2+H2/2)*sc;
   img.style.width=PW+'px'; img.style.height=PH+'px';
   img.style.transform='translate('+ox+'px,'+oy+'px) scale('+sc+')';
   prog.style.width=(i/S.length*100)+'%';
 }
 function draw(){
   var st=S[i];
-  pg.textContent='第 '+st.p+' 页 / 共 11 页 · 步骤 '+(i+1)+' / '+S.length;
-  cstep.textContent='STEP '+(i+1)+' / '+S.length+' · 第 '+st.p+' 页';
+  ttl.textContent=st.pt;
+  pos.textContent='第 '+st.p+' 页 · '+String(i+1).padStart(2,'0')+' / '+S.length;
+  cstep.textContent='步骤 '+String(i+1).padStart(2,'0')+' / '+S.length;
   ctt.textContent=st.t;
   cd.innerHTML=st.d.map(function(x){return '<li>'+x+'</li>'}).join('');
   img.src='p/'+('0'+st.p).slice(-2)+'.jpg';
 }
 function go(n){ i=Math.max(0,Math.min(S.length-1,n)); t0=performance.now(); draw(); }
 function loop(){ var now=performance.now();
-  if(playing && now-t0>DUR){ if(i<S.length-1) go(i+1); else {playing=false; play.textContent='▶';} }
-  render(now); }
-play.addEventListener('click',function(){ playing=!playing; play.textContent=playing?'❚❚':'▶'; t0=performance.now(); });
-stage.addEventListener('click',function(e){ if(e.target.closest('.ctrl'))return;
-  var x=e.clientX||0,w=stage.clientWidth||1; if(x<w*0.28) go(i-1); else go(i+1); });
+  if(playing && now-t0>DUR){ if(i<S.length-1) go(i+1); else {playing=false; pico.innerHTML=PLAY;} }
+  frame(now); }
+play.addEventListener('click',function(){ playing=!playing; pico.innerHTML=playing?PAUSE:PLAY; t0=performance.now(); });
+document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();go(i-1)});
+document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();go(i+1)});
+document.getElementById('tapl').addEventListener('click',function(){go(i-1)});
+document.getElementById('tapr').addEventListener('click',function(){go(i+1)});
 document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')go(i+1); if(e.key==='ArrowLeft')go(i-1); });
 draw(); loop(); setInterval(loop,40);
 })();
