@@ -1,63 +1,94 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>新睿广场信息采集 · 快速上手</title>
 <style>
-@page{size:420mm 403mm;margin:0}
+@page{size:420mm 422mm;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html,body{margin:0;padding:0;background:#fff}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
-color:#1d1d1f;letter-spacing:-.2px}
-.page{width:420mm;padding:8mm 12mm 8mm;display:flex;flex-direction:column;background:#fff}
+:root{
+  --ink:#15181d; --ink2:#3b4249; --ink3:#5f6773;
+  --acc:#d95712; --acc-ink:#b34709; --acc-soft:rgba(227,95,19,.09);
+  --line:rgba(16,40,68,.10); --line-soft:rgba(16,40,68,.06);
+  --card:rgba(255,255,255,.88);
+  --shadow:0 1px 2px rgba(16,40,68,.05), 0 10px 26px -16px rgba(16,40,68,.22);
+}
+html,body{margin:0;padding:0;background:#f4f6f9}
+body{font-family:"Noto Sans SC","Source Han Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+color:var(--ink);letter-spacing:-.2px;-webkit-font-smoothing:antialiased}
+/* Z0 自然天光底 + 纸纹 */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:
+  radial-gradient(115% 62% at 6% -4%, rgba(120,170,255,.20) 0%, rgba(120,170,255,0) 60%),
+  radial-gradient(105% 62% at 97% 0%, rgba(255,203,150,.22) 0%, rgba(255,203,150,0) 62%),
+  radial-gradient(120% 55% at 50% 104%, rgba(120,220,200,.13) 0%, rgba(120,220,200,0) 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.018;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+.page{width:420mm;padding:10mm 12mm 10mm;display:flex;flex-direction:column;position:relative;z-index:1}
 /* 头部 */
-.hd{display:flex;align-items:center;gap:8mm;padding-bottom:3mm;border-bottom:.5mm solid #1d1d1f}
-.hd .logo{height:12mm;width:auto;display:block}
+.hd{display:flex;align-items:center;gap:7mm;padding-bottom:4mm;margin-bottom:5mm;
+border-bottom:1px solid var(--line);position:relative}
+.hd::after{content:"";position:absolute;left:0;bottom:-1px;width:24mm;height:2px;background:var(--acc);border-radius:2px}
+.hd .logo{height:12.5mm;width:auto;display:block}
 .hd .tt{flex:1;min-width:0}
-.hd h1{margin:0;font-size:25pt;line-height:1.05;letter-spacing:-.8pt;font-weight:800}
-.hd h1 em{font-style:normal;color:#e35f13}
-.hd .sub{margin:1mm 0 0;font-size:9.5pt;color:#6e6e73}
-.hd .meta{text-align:right;font-size:9pt;color:#6e6e73;line-height:1.5}
-.hd .meta b{display:block;font-size:12.5pt;color:#1d1d1f;font-weight:700}
-/* 通用 */
-.badge{width:16mm;height:16mm;border-radius:3.4mm;background:#e35f13;color:#fff;
-display:flex;align-items:center;justify-content:center;font-size:23pt;font-weight:800;line-height:1;margin-bottom:2.6mm}
-.badge.sm{width:12mm;height:12mm;border-radius:2.6mm;font-size:17pt;margin-bottom:2.2mm}
-.hint{margin:2.2mm 0 0;font-size:10pt;line-height:1.56;color:#3a3a3c}
-.hint b{color:#e35f13;font-weight:700}
-.hint b.nt{display:block;margin-top:1.6mm;color:#1d1d1f;font-weight:600;font-size:9.2pt;line-height:1.5;border-left:.9mm solid #e35f13;padding-left:2.2mm}
-.range{margin-top:auto;padding-top:2mm;font-size:8.6pt;color:#86868b;letter-spacing:.2pt}
-/* 图片框：统一尺寸，整图居中显示 */
-.box{display:flex;align-items:center;justify-content:center;background:#f5f5f7;border-radius:2mm;overflow:hidden}
+.hd h1{margin:0;font-size:24pt;line-height:1.06;letter-spacing:-.8pt;font-weight:800}
+.hd h1 em{font-style:normal;color:var(--acc)}
+.hd .sub{margin:1.2mm 0 0;font-size:9.6pt;color:var(--ink3)}
+.hd .meta{text-align:right}
+.pills{display:flex;gap:2.4mm;justify-content:flex-end}
+.pill{font-size:8.8pt;color:var(--ink2);background:var(--card);border:1px solid var(--line-soft);
+border-radius:999px;padding:1.5mm 3.6mm;font-weight:600;white-space:nowrap}
+.hd .meta p{margin:1.6mm 0 0;font-size:8.8pt;color:var(--ink3)}
+/* 行：纸面卡 */
+.row{display:flex;gap:6mm;align-items:center;background:var(--card);border:1px solid var(--line);
+border-radius:5mm;padding:6mm 7mm;margin-bottom:5mm;box-shadow:var(--shadow)}
+.row:last-of-type{margin-bottom:0}
+.lead{width:68mm;flex:0 0 68mm;align-self:stretch;display:flex;flex-direction:column}
+.badge{width:14mm;height:14mm;border-radius:3.4mm;background:var(--acc);color:#fff;
+display:flex;align-items:center;justify-content:center;font-size:21pt;font-weight:800;line-height:1;
+margin-bottom:3mm;box-shadow:0 4px 10px -4px rgba(217,87,18,.55)}
+.lead h2{margin:0;font-size:17.5pt;font-weight:800;letter-spacing:-.3pt;line-height:1.2;text-wrap:balance}
+.hint{margin:2.4mm 0 0;font-size:9.5pt;line-height:1.6;color:var(--ink2)}
+.hint b{color:var(--acc-ink);font-weight:700}
+.hint b.nt{display:block;margin-top:2mm;font-size:9pt;font-weight:600;color:var(--ink);line-height:1.5;
+background:var(--acc-soft);border-left:1mm solid var(--acc);border-radius:0 2mm 2mm 0;padding:2mm 2.6mm}
+.range{margin-top:auto;padding-top:2.5mm;font-size:8.6pt;color:var(--ink3);letter-spacing:.02em;
+font-variant-numeric:tabular-nums}
+/* 图片白框：统一尺寸，整图居中 */
+.box{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);
+border-radius:2.4mm;padding:1.5mm;overflow:hidden;
+box-shadow:0 1px 2px rgba(16,40,68,.05), 0 6px 16px -10px rgba(16,40,68,.20)}
 .iw{position:relative;line-height:0;flex:0 0 auto}
 .iw img{display:block;width:100%;height:100%}
 .iw svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 figure.f{margin:0;flex:0 0 auto}
-figcaption{margin-top:1.6mm;font-size:8.6pt;line-height:1.25;color:#1d1d1f;text-align:center;font-weight:600}
-/* 行 */
-.row{display:flex;gap:5mm;align-items:center;flex:0 0 auto;padding:5mm 0;border-bottom:.3mm solid #d9d9de}
-.row:last-child{border-bottom:0}
-.lead{width:66mm;flex:0 0 66mm;align-self:stretch;display:flex;flex-direction:column}
-.lead h2{margin:0;font-size:19pt;font-weight:800;letter-spacing:-.4pt;line-height:1.15}
+figcaption{margin-top:1.8mm;font-size:8.6pt;line-height:1.25;color:var(--ink2);text-align:center;font-weight:600}
 /* 第 1 行：③-⑥ 两行两列 */
-.cards{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm;align-content:center}
+.cards{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:5mm 5mm;align-content:center}
 .card{display:flex;gap:3mm;align-items:flex-start;min-width:0}
 .card .box{flex:0 0 auto}
 .card .tx{min-width:0;flex:1}
-.card .ch{display:flex;align-items:center;gap:1.8mm;margin-bottom:1.2mm}
-.card .n{width:6.2mm;height:6.2mm;flex:0 0 6.2mm;border-radius:50%;color:#fff;
-display:flex;align-items:center;justify-content:center;font-size:9.4pt;font-weight:800;line-height:1}
-.card h4{margin:0;font-size:10pt;font-weight:700;letter-spacing:-.2pt;line-height:1.2}
-.card p{margin:0;font-size:8.2pt;line-height:1.42;color:#6e6e73}
+.card .ch{display:flex;align-items:center;gap:1.8mm;margin-bottom:1.4mm}
+.card .n{width:6mm;height:6mm;flex:0 0 6mm;border-radius:50%;color:#fff;
+display:flex;align-items:center;justify-content:center;font-size:9.2pt;font-weight:800;line-height:1}
+.card h4{margin:0;font-size:10.4pt;font-weight:700;letter-spacing:-.2pt;line-height:1.2}
+.card p{margin:0;font-size:8.6pt;line-height:1.45;color:var(--ink3)}
 /* 第 2、3 行 */
-.row5{display:flex;gap:4mm;align-items:flex-start;flex:1;min-width:0}
+.row5{display:flex;gap:4mm;align-items:flex-start;flex:1;min-width:0;justify-content:space-between}
 figure.mid figcaption{font-size:8.4pt}
+/* 页脚 */
+.ft{display:flex;justify-content:space-between;align-items:center;padding-top:4mm;
+font-size:8.4pt;color:var(--ink3)}
+.ft b{color:var(--ink2);font-weight:600}
 </style></head><body>
 <div class="page">
   <div class="hd">
     <img class="logo" src="logo.png" alt="顺博城运">
     <div class="tt">
       <h1>3 步<em>快速上手</em></h1>
-      <p class="sub">新睿广场 · 住户端信息采集操作指引（共 31 步 · 全部为整屏原图）</p>
+      <p class="sub">新睿广场 · 住户端信息采集操作指引（共 31 步）</p>
     </div>
-    <div class="meta"><b>扫码登记 · 我的房屋 · 访客开门</b>照着 3 步做，就能刷脸进小区</div>
+    <div class="meta">
+      <div class="pills"><span class="pill">扫码登记</span><span class="pill">我的房屋</span><span class="pill">访客开门</span></div>
+      <p>照着 3 步做，就能刷脸进小区</p>
+    </div>
   </div>
   <section class="row r1">
   <div class="lead">
@@ -66,35 +97,36 @@ figure.mid figcaption{font-size:8.4pt}
     <p class="hint">首次使用：微信扫码进入登记表，填姓名、手机号、验证码；再拍人脸、选房屋与身份，<b>租户还要上传租赁证明</b>，最后点「申请加入」等审批短信。</p>
     <div class="range">步骤 1–16</div>
   </div>
-  <figure class="f big"><div class="box" style="width:54.0mm;height:104.0mm"><div class="iw" style="width:54.00mm;height:80.25mm"><img src="read/full/IMG_5235.jpg" alt=""><svg viewBox="0 0 1080 1605" preserveAspectRatio="none"><rect x="254" y="506" width="583" height="562" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 微信扫码</figcaption></figure>
-  <figure class="f big"><div class="box" style="width:54.0mm;height:104.0mm"><div class="iw" style="width:53.56mm;height:104.00mm"><img src="read/full/IMG_0413.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="45" y="398" width="978" height="587" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 填姓名 · 手机号 · 验证码</figcaption></figure>
+  <figure class="f big"><div class="box" style="width:52.0mm;height:100.0mm"><div class="iw" style="width:48.80mm;height:72.52mm"><img src="read/full/IMG_5235.jpg" alt=""><svg viewBox="0 0 1080 1605" preserveAspectRatio="none"><rect x="254" y="506" width="583" height="562" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 微信扫码</figcaption></figure>
+  <figure class="f big"><div class="box" style="width:52.0mm;height:100.0mm"><div class="iw" style="width:48.80mm;height:94.75mm"><img src="read/full/IMG_0413.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="45" y="398" width="978" height="587" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 填姓名 · 手机号 · 验证码</figcaption></figure>
   <figure class="f big">
-    <div class="box" style="width:54.0mm;height:104.0mm">
-      <div class="iw" style="width:53.56mm;height:104.00mm">
+    <div class="box" style="width:52.0mm;height:100.0mm">
+      <div class="iw" style="width:48.80mm;height:94.75mm">
         <img src="read/full/IMG_0414.jpg" alt="登记表第二页"><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="45" y="400" width="990" height="392" rx="26" fill="#0a84ff" fill-opacity="0.08" stroke="#0a84ff" stroke-width="14"/><rect x="45" y="1050" width="990" height="152" rx="26" fill="#e35f13" fill-opacity="0.08" stroke="#e35f13" stroke-width="14"/><rect x="45" y="1228" width="990" height="118" rx="26" fill="#1f9d55" fill-opacity="0.08" stroke="#1f9d55" stroke-width="14"/><rect x="45" y="1385" width="990" height="331" rx="26" fill="#9a5cf5" fill-opacity="0.08" stroke="#9a5cf5" stroke-width="14"/><circle cx="1" cy="446" r="46" fill="#0a84ff" stroke="#fff" stroke-width="7"/><text x="1" y="449" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="56" font-weight="800">3</text><circle cx="1" cy="1096" r="46" fill="#e35f13" stroke="#fff" stroke-width="7"/><text x="1" y="1099" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="56" font-weight="800">4</text><circle cx="1" cy="1274" r="46" fill="#1f9d55" stroke="#fff" stroke-width="7"/><text x="1" y="1277" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="56" font-weight="800">5</text><circle cx="1" cy="1431" r="46" fill="#9a5cf5" stroke="#fff" stroke-width="7"/><text x="1" y="1434" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="56" font-weight="800">6</text></svg>
       </div>
     </div>
     <figcaption>登记表第二页 · 色框 = 各步位置</figcaption>
   </figure>
-  <div class="cards"><div class="card"><div class="box" style="width:29.0mm;height:64.0mm"><div class="iw" style="width:29.00mm;height:62.75mm"><img src="read/full/IMG_0441.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="373" y="1724" width="334" height="350" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#0a84ff">3</span><h4>拍人脸</h4></div><p>点照片框 → 选「手机拍照录入」→ 正脸拍照</p></div></div><div class="card"><div class="box" style="width:29.0mm;height:64.0mm"><div class="iw" style="width:29.00mm;height:56.31mm"><img src="read/full/IMG_0416.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="848" y="1529" width="182" height="192" rx="26" fill="#e35f13" fill-opacity="0.06" stroke="#e35f13" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#e35f13">4</span><h4>选房屋</h4></div><p>点「居住房屋」→ 滚动选幢 / 单元 / 房间 → 确定</p></div></div><div class="card"><div class="box" style="width:29.0mm;height:64.0mm"><div class="iw" style="width:29.00mm;height:56.31mm"><img src="read/full/IMG_0417.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="0" y="1232" width="1080" height="865" rx="26" fill="#1f9d55" fill-opacity="0.06" stroke="#1f9d55" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#1f9d55">5</span><h4>选身份</h4></div><p>按实际选 业主 / 家属 / 租户</p></div></div><div class="card"><div class="box" style="width:29.0mm;height:64.0mm"><div class="iw" style="width:29.00mm;height:56.31mm"><img src="read/full/IMG_0414.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="72" y="1302" width="543" height="454" rx="26" fill="#9a5cf5" fill-opacity="0.06" stroke="#9a5cf5" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#9a5cf5">6</span><h4>传租赁证明</h4></div><p>租户上传合同等证明照片（最多三张）</p></div></div></div>
+  <div class="cards"><div class="card"><div class="box" style="width:25.0mm;height:56.0mm"><div class="iw" style="width:21.80mm;height:47.17mm"><img src="read/full/IMG_0441.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="373" y="1724" width="334" height="350" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#0a84ff">3</span><h4>拍人脸</h4></div><p>点照片框 → 选「手机拍照录入」→ 正脸拍照</p></div></div><div class="card"><div class="box" style="width:25.0mm;height:56.0mm"><div class="iw" style="width:21.80mm;height:42.33mm"><img src="read/full/IMG_0416.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="848" y="1529" width="182" height="192" rx="26" fill="#e35f13" fill-opacity="0.06" stroke="#e35f13" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#e35f13">4</span><h4>选房屋</h4></div><p>点「居住房屋」→ 滚动选幢 / 单元 / 房间 → 确定</p></div></div><div class="card"><div class="box" style="width:25.0mm;height:56.0mm"><div class="iw" style="width:21.80mm;height:42.33mm"><img src="read/full/IMG_0417.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="0" y="1232" width="1080" height="865" rx="26" fill="#1f9d55" fill-opacity="0.06" stroke="#1f9d55" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#1f9d55">5</span><h4>选身份</h4></div><p>按实际选 业主 / 家属 / 租户</p></div></div><div class="card"><div class="box" style="width:25.0mm;height:56.0mm"><div class="iw" style="width:21.80mm;height:42.33mm"><img src="read/full/IMG_0414.jpg" alt=""><svg viewBox="0 0 1080 2097" preserveAspectRatio="none"><rect x="72" y="1302" width="543" height="454" rx="26" fill="#9a5cf5" fill-opacity="0.06" stroke="#9a5cf5" stroke-width="13"/></svg></div></div><div class="tx"><div class="ch"><span class="n" style="background:#9a5cf5">6</span><h4>传租赁证明</h4></div><p>租户上传合同等证明照片（最多三张）</p></div></div></div>
 </section>
 <section class="row r23">
   <div class="lead">
-    <div class="badge sm">2</div>
+    <div class="badge">2</div>
     <h2>我的房屋与添加住户</h2>
     <p class="hint">已登记过的住户：首页右上角九宫格 →「我的房屋」→ 选房屋 →「添加住户」，填手机号与验证码提交，给家属开通账号。<b class="nt">若不开通一键开门和访客邀请功能，直接填家属姓名、添加人脸信息和房屋信息即可。</b></p>
     <div class="range">步骤 17–23</div>
   </div>
-  <div class="row5"><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="902" y="588" width="178" height="187" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 首页九宫格</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0423.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="0" y="242" width="1080" height="457" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 我的房屋 · 选房屋</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0424.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="470" y="1999" width="610" height="277" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>③ 添加住户</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0425.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="767" y="386" width="289" height="197" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>④ 开通账号（家属）</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0426.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="39" y="597" width="1004" height="374" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>⑤ 手机号 + 验证码</figcaption></figure></div>
+  <div class="row5"><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="902" y="588" width="178" height="187" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 首页九宫格</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0423.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="0" y="242" width="1080" height="457" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 我的房屋 · 选房屋</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0424.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="470" y="1999" width="610" height="277" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>③ 添加住户</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0425.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="767" y="386" width="289" height="197" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>④ 开通账号（家属）</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0426.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="39" y="597" width="1004" height="374" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>⑤ 手机号 + 验证码</figcaption></figure></div>
 </section>
 <section class="row r23">
   <div class="lead">
-    <div class="badge sm">3</div>
+    <div class="badge">3</div>
     <h2>访客邀请与一键开门</h2>
     <p class="hint">邀访客：首页「访客」→ 去邀请 → 微信邀请 → 填访客信息 → 立即生成，把二维码发给访客；自己进门用首页「一键开门」。</p>
     <div class="range">步骤 24–31</div>
   </div>
-  <div class="row5"><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="273" y="694" width="280" height="258" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 首页「访客」</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0442.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="56" y="1045" width="969" height="248" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 微信邀请</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0436.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="25" y="798" width="1035" height="737" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>③ 填访客信息</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0436.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="25" y="2024" width="1055" height="239" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>④ 立即生成</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:44.36mm;height:96.00mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="34" y="1125" width="1012" height="421" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>⑤ 一键开门</figcaption></figure></div>
+  <div class="row5"><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="273" y="694" width="280" height="258" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>① 首页「访客」</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0442.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="56" y="1045" width="969" height="248" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>② 微信邀请</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0436.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="25" y="798" width="1035" height="737" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>③ 填访客信息</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0436.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="25" y="2024" width="1055" height="239" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>④ 立即生成</figcaption></figure><figure class="f mid"><div class="box" style="width:54.0mm;height:96.0mm"><div class="iw" style="width:42.89mm;height:92.80mm"><img src="read/full/IMG_0421.jpg" alt=""><svg viewBox="0 0 1080 2337" preserveAspectRatio="none"><rect x="34" y="1125" width="1012" height="421" rx="26" fill="#0a84ff" fill-opacity="0.06" stroke="#0a84ff" stroke-width="13"/></svg></div></div><figcaption>⑤ 一键开门</figcaption></figure></div>
 </section>
+  <div class="ft"><b>顺博城运 · 新睿广场物业服务中心</b><span>住户端信息采集指引 · 共 31 步 · 3 类操作</span></div>
 </div>
 </body></html>
